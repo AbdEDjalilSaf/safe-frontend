@@ -34,3 +34,55 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+
+## Environment Strategy (Dev / Staging / Production)
+
+- **Development**
+  - Uses local or test APIs
+  - Verbose logging enabled
+  - Used by developers locally
+
+- **Staging**
+  - Uses production-like APIs
+  - Test data only
+  - Used for QA and final validation
+
+- **Production**
+  - Real user data
+  - No debug logs
+  - Strict environment configuration
+
+
+## Common Frontend Issues That Break CI/CD
+
+- Missing required environment variables
+- Hardcoded API URLs
+- TypeScript build errors
+- Unhandled promise rejections during build
+
+
+## Protecting the Frontend From Backend Changes
+
+- Centralized API layer (Axios instance)
+- Type-safe API responses
+- Defensive error handling
+- No assumptions about backend response shape
+
+
+## Secure Token Handling in Frontend
+
+- Tokens are never stored long-term in localStorage
+- Verification and reset tokens are used once
+- Tokens are cleared after successful use
+- All requests are sent over HTTPS
+
+
+
+## Validation Answers
+
+- Explained dev/staging/prod environments
+- Documented common CI/CD breaking issues
+- Implemented centralized Axios API layer
+- Followed secure token handling practices
